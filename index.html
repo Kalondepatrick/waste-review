@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Waste Pile Review</title>
+<style>
+  body { font: 16px system-ui, sans-serif; margin: 0; min-height: 100vh; display: grid; place-items: center; background: #1f3b3a; color: #fff; }
+  .box { text-align: center; padding: 24px; max-width: 420px; }
+  h1 { font-size: 22px; margin: 0 0 8px; }
+  p { color: #d1e7e5; line-height: 1.5; }
+  a { color: #fde68a; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>Waste Pile Review</h1>
+  <p id="msg">Opening the review site&hellip;</p>
+</div>
+<script>
+  // link.json holds the current address of the review app; it is updated automatically
+  // whenever the app's tunnel restarts. The query string skips any cached copy.
+  fetch("link.json?t=" + Date.now(), { cache: "no-store" })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      if (d && d.url && d.up) { location.replace(d.url); return; }
+      document.getElementById("msg").innerHTML =
+        "The review site is restarting. Please wait a minute and refresh this page.";
+    })
+    .catch(function () {
+      document.getElementById("msg").innerHTML =
+        "Could not find the review site. Please wait a minute and refresh this page.";
+    });
+</script>
+</body>
+</html>
