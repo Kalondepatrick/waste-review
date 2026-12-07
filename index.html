@@ -21,8 +21,17 @@
 <script>
   // link.json holds the current address of the review app; it is updated automatically
   // whenever the app's tunnel restarts. The query string skips any cached copy.
-  fetch("link.json?t=" + Date.now(), { cache: "no-store" })
-    .then(function (r) { return r.json(); })
+  // Read it from the GitHub API first (updates within a minute); fall back to the
+  // published copy (GitHub Pages can take 1-2 minutes to update).
+  function fromApi() {
+    return fetch("https://api.github.com/repos/Kalondepatrick/waste-review/contents/link.json?t=" + Date.now(),
+                 { headers: { Accept: "application/vnd.github.raw+json" }, cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+  function fromPages() {
+    return fetch("link.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); });
+  }
+  fromApi().catch(fromPages)
     .then(function (d) {
       if (d && d.url && d.up) { location.replace(d.url); return; }
       document.getElementById("msg").innerHTML =
